@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techcombank 2025 Insights - Tăng trưởng và Lợi nhuận</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .content {
+            display: flex;
+            gap: 40px;
+            height: 100%;
+            padding-top: 20px;
+        }
+        .chart-container {
+            width: 50%;
+            height: 400px;
+        }
+        .insight {
+            padding-top: 20px;
+        }
+        .insight p {
+            font-size: 20px;
+            font-style: italic;
+            border-left: 4px solid var(--tcb-red);
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <h2 class="slide-title">TĂNG TRƯỞNG & LỢI NHUẬN: TĂNG TỐC BỨT PHÁ</h2>
+        <div class="insight">
+            <p>"Sau giai đoạn thận trọng đầu năm, chúng ta đã chủ động đẩy mạnh giải ngân trong Quý 2, và kết quả lợi nhuận cho thấy khả năng sinh lời đang quay trở lại quỹ đạo tăng trưởng."</p>
+        </div>
+        <div class="content">
+            <div class="chart-container">
+                <canvas id="creditGrowthChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <canvas id="profitTrendChart"></canvas>
+            </div>
+        </div>
+        <div class="slide-number">5</div>
+    </div>
+
+    <script>
+        const creditCtx = document.getElementById('creditGrowthChart').getContext('2d');
+        const creditGrowthChart = new Chart(creditCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Q1 2025', 'Q2 2025'],
+                datasets: [{
+                    label: 'Tăng trưởng tín dụng cộng dồn (%)',
+                    data: [3.8, 10.6],
+                    backgroundColor: 'rgba(0, 122, 255, 0.7)',
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: true, position: 'bottom' },
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return value + '%';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        const profitCtx = document.getElementById('profitTrendChart').getContext('2d');
+        const profitTrendChart = new Chart(profitCtx, {
+            type: 'line',
+            data: {
+                labels: ['Q4 2024', 'Q1 2025', 'Q2 2025'],
+                datasets: [{
+                    label: 'Lợi nhuận Trước thuế (tỷ VNĐ)',
+                    data: [7236, 7236, 7899],
+                    borderColor: '#ed1c24',
+                    tension: 0.1,
+                    fill: false,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: true, position: 'bottom' },
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
